@@ -116,20 +116,25 @@
       .contact-card p:last-child { margin-bottom: 0; }
       .contact-value { display: inline-block; direction: ltr; unicode-bidi: isolate; text-align: start; }
       .site-footer {
-        min-height: 100px;
-        display: flex;
-        flex-direction: column;
+        width: 100%;
+        min-height: 120px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
         align-items: center;
-        justify-content: center;
-        gap: 10px;
-        padding: 18px 20px;
-        background: #080b0a;
-        color: #d6dcda;
-        text-align: center;
-        font-size: .82rem;
+        gap: 20px;
+        margin: 0;
+        padding: 20px;
+        background: #171522;
+        color: #bfc2d1;
       }
-      .site-footer a { color: #fff; font-weight: 700; text-decoration: none; }
-      .site-footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
+      .footer-policy { justify-self: start; color: #cbd0df; font-size: .78rem; text-decoration: none; }
+      .footer-meta { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+      .footer-meta p { margin: 0; font-size: .78rem; }
+      .footer-meta a { color: #fff; text-decoration: none; }
+      .footer-contacts { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+      .footer-contact { display: inline-flex; align-items: center; gap: 8px; color: #d6d8e2; font-size: .75rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
+      .footer-contact svg { width: 13px; height: 13px; flex: 0 0 auto; stroke: #00b8ac; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      .footer-policy:hover, .footer-meta a:hover, .footer-contact:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
       @media (max-width: 600px) {
         .site-header { width: calc(100% - 40px); min-height: 76px; }
         .brand { gap: 8px; font-size: 1.18rem; }
@@ -139,6 +144,10 @@
         main { width: calc(100% - 28px); margin-bottom: 55px; }
         .policy-card { border-radius: 19px; }
         h2 { margin-top: 34px; font-size: 1.6rem; }
+        .site-footer { grid-template-areas: "policy contacts" "meta meta"; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 15px 12px; min-height: 0; padding: 18px 20px; }
+        .footer-policy { grid-area: policy; }
+        .footer-meta { grid-area: meta; }
+        .footer-contacts { grid-area: contacts; }
       }
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
@@ -317,9 +326,27 @@
       </article>
     </main>
 
-    <footer class="site-footer">
-      <span>© <span data-current-year></span> Badal. All rights reserved.</span>
-      <span>Powered by <a href="https://tulips-techs.com/" target="_blank" rel="noopener noreferrer">Tulips Technologies</a></span>
+    <footer class="site-footer" lang="en" dir="ltr">
+      <a class="footer-policy" href="/privacy-policy.html">Privacy Policy</a>
+      <div class="footer-meta">
+        <p>© <span data-current-year></span> Badal. All rights reserved.</p>
+        <p>Powered by <a href="https://tulips-techs.com/" target="_blank" rel="noopener noreferrer"><strong>Tulips Technologies</strong></a></p>
+      </div>
+      <div class="footer-contacts" aria-label="Contact information">
+        <a class="footer-contact" href="mailto:badal@tulips-techs.com">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="3"></rect>
+            <path d="m4 7 8 6 8-6"></path>
+          </svg>
+          <span class="contact-value" dir="ltr">badal@tulips-techs.com</span>
+        </a>
+        <a class="footer-contact" href="tel:+962791151234">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M7.2 3.5h2.5l1.2 4.2-1.8 1.8a15 15 0 0 0 5.4 5.4l1.8-1.8 4.2 1.2v2.5a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 5.2 5.7a2 2 0 0 1 2-2.2Z"></path>
+          </svg>
+          <span class="contact-value" dir="ltr">+962 79 115 1234</span>
+        </a>
+      </div>
     </footer>
     <script>
       document.querySelector('[data-current-year]').textContent = String(new Date().getFullYear());

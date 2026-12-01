@@ -43,11 +43,11 @@ describe('App', () => {
     expect(compiled.querySelector('.contact-value[dir="ltr"]')?.textContent).toBe(
       'badal@tulips-techs.com',
     );
-    expect(compiled.querySelector('.copyright-banner')?.textContent).toContain(
+    expect(compiled.querySelector('.site-footer')?.textContent).toContain(
       `© ${new Date().getFullYear()} Badal. All rights reserved.`,
     );
     expect(compiled.querySelector<HTMLAnchorElement>('.language-toggle')?.getAttribute('href')).toBe('/ar');
-    expect(compiled.querySelector<HTMLAnchorElement>('.privacy-button')?.getAttribute('href')).toBe(
+    expect(compiled.querySelector<HTMLAnchorElement>('.footer-policy')?.getAttribute('href')).toBe(
       '/privacy-policy.html',
     );
   });
@@ -69,18 +69,18 @@ describe('App', () => {
     expect(document.documentElement.lang).toBe('ar');
     expect(document.documentElement.dir).toBe('rtl');
     expect(host.querySelector<HTMLAnchorElement>('.language-toggle')?.getAttribute('href')).toBe('/en');
-    expect(host.querySelector('.footer-brand')?.textContent?.trim()).toBe('Badal.');
-    expect(host.querySelector('.footer-brand')?.getAttribute('aria-label')).toBe('Badal home');
-    expect(host.querySelector('.footer-actions')?.getAttribute('aria-label')).toBe('Contact information');
-    expect(host.querySelector('.privacy-button')?.textContent?.trim()).toBe('Privacy Policy');
-    expect(host.querySelector('.back-to-top')?.textContent?.trim()).toBe('Back to top ↑');
-    const footerBanner = host.querySelector<HTMLElement>('.copyright-banner');
-    expect(footerBanner?.getAttribute('lang')).toBe('en');
-    expect(footerBanner?.getAttribute('dir')).toBe('ltr');
-    expect(footerBanner?.querySelectorAll('p')[0].textContent?.trim()).toBe(
+    expect(host.querySelector('.footer-brand')).toBeNull();
+    expect(host.querySelector('.back-to-top')).toBeNull();
+    expect(host.querySelector('.footer-contacts')?.getAttribute('aria-label')).toBe('Contact information');
+    expect(host.querySelector('.footer-policy')?.textContent?.trim()).toBe('Privacy Policy');
+    expect(host.querySelector('.footer-policy')?.getAttribute('href')).toBe('/privacy-policy.html');
+    const footer = host.querySelector<HTMLElement>('.site-footer');
+    expect(footer?.getAttribute('lang')).toBe('en');
+    expect(footer?.getAttribute('dir')).toBe('ltr');
+    expect(footer?.querySelectorAll('.footer-meta p')[0].textContent?.trim()).toBe(
       `© ${new Date().getFullYear()} Badal. All rights reserved.`,
     );
-    expect(footerBanner?.querySelectorAll('p')[1].textContent?.trim()).toBe(
+    expect(footer?.querySelectorAll('.footer-meta p')[1].textContent?.trim()).toBe(
       'Powered by Tulips Technologies',
     );
   });

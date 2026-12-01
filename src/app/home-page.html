@@ -142,12 +142,13 @@
   </section>
 </main>
 
-<footer class="site-footer">
-  <a class="brand footer-brand" href="#top" [attr.aria-label]="copy().homeLabel">
-    <img src="/app-icon.png" alt="" width="36" height="36" />
-    <span>Badal<span class="brand-dot">.</span></span>
-  </a>
-  <div class="footer-actions" [attr.aria-label]="copy().contactLabel">
+<footer class="site-footer" lang="en" dir="ltr">
+  <a class="footer-policy" href="/privacy-policy.html">{{ copy().privacyPolicy }}</a>
+  <div class="footer-meta">
+    <p>© {{ year }} Badal. All rights reserved.</p>
+    <p>Powered by <a href="https://tulips-techs.com/" target="_blank" rel="noopener noreferrer"><strong>Tulips Technologies</strong></a></p>
+  </div>
+  <div class="footer-contacts" [attr.aria-label]="copy().contactLabel">
     <a class="footer-contact" href="mailto:badal@tulips-techs.com">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <rect x="3" y="5" width="18" height="14" rx="3"></rect>
@@ -161,14 +162,5 @@
       </svg>
       <span class="contact-value" dir="ltr">+962 79 115 1234</span>
     </a>
-    <a class="footer-contact privacy-button" href="/privacy-policy.html">
-      {{ copy().privacyPolicy }}
-    </a>
   </div>
-  <a class="back-to-top" href="#top">{{ copy().backToTop }} <span aria-hidden="true">↑</span></a>
 </footer>
-
-<div class="copyright-banner" lang="en" dir="ltr">
-  <p>© {{ year }} Badal. All rights reserved.</p>
-  <p>Powered by <a href="https://tulips-techs.com/" target="_blank" rel="noopener noreferrer"><strong>Tulips Technologies</strong></a></p>
-</div>

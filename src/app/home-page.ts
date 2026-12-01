@@ -62,7 +62,6 @@ interface PageCopy {
   markBottom: string;
   contactLabel: string;
   privacyPolicy: string;
-  backToTop: string;
   pageTitle: string;
   metaDescription: string;
 }
@@ -145,7 +144,6 @@ const translations: Record<Language, PageCopy> = {
     markBottom: 'get',
     contactLabel: 'Contact information',
     privacyPolicy: 'Privacy Policy',
-    backToTop: 'Back to top',
     pageTitle: 'Badal — Give your items a new purpose',
     metaDescription:
       'Swap with others, discover what you need, and give good things a new chance with Badal.',
@@ -227,7 +225,6 @@ const translations: Record<Language, PageCopy> = {
     markBottom: 'اكتشف',
     contactLabel: 'Contact information',
     privacyPolicy: 'Privacy Policy',
-    backToTop: 'Back to top',
     pageTitle: 'بدل — امنح أغراضك فرصة جديدة',
     metaDescription:
       'بادل أغراضك مع الآخرين، واكتشف ما تحتاجه، وامنح الأشياء فرصة جديدة مع بدل.',
